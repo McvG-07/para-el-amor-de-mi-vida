@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Para Meliza</title>
+<style>
+  :root{--fondo:#4a1522;--tinta:#f4e8e4;--vino:#eac3bd;--carta:#5d1f2e;--borde:#86404e}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--fondo);color:var(--tinta);font:18px/1.6 Georgia,serif}
+  header{text-align:center;padding:56px 16px 24px}
+  h1{font-size:2.6rem;color:var(--vino);margin:0;font-weight:normal;font-style:italic}
+  h2{color:var(--vino);font-weight:normal;text-align:center;margin:0 0 20px}
+  nav{display:flex;flex-direction:column;gap:12px;max-width:640px;margin:0 auto;padding:40px 16px 0}
+  nav a{color:var(--tinta);background:var(--carta);text-decoration:none;text-align:center;border:1px solid var(--borde);border-radius:10px;padding:14px}
+  .volver{display:inline-block;color:var(--vino);text-decoration:none;margin-bottom:24px}
+  section{max-width:640px;margin:0 auto;padding:48px 16px 0}
+  .carta,details{background:var(--carta);border:1px solid var(--borde);border-radius:10px;padding:20px}
+  #textoPoema{white-space:pre-line;text-align:center}
+  .contador{display:flex;gap:10px;justify-content:center;text-align:center}
+  .contador div{background:#2a0f15;color:var(--tinta);border-radius:10px;padding:12px 0;flex:1}
+  .contador b{display:block;font-size:2rem}
+  #total{text-align:center}
+  ul{padding-left:20px}
+  .fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  figure{margin:0;background:var(--carta);border:1px solid var(--borde);padding:10px 10px 14px;border-radius:6px}
+  figure img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+  figcaption{font-size:.9rem;text-align:center;margin-top:8px}
+  details{margin-bottom:10px}
+  summary{cursor:pointer;color:var(--vino)}
+  footer{text-align:center;padding:56px 16px 32px;font-style:italic}
+</style>
+</head>
+<body>
+<div id="inicio">
+<header>
+  <h1>Para Meliza</h1>
+  <p>Un lugar para cuando no podamos vernos.</p>
+</header>
+<section id="tiempo">
+  <h2>Desde que somos novios</h2>
+  <div class="contador">
+    <div><b id="meses">0</b>meses</div>
+    <div><b id="dias">0</b>días</div>
+  </div>
+  <p id="total"></p>
+</section>
+
+<section id="poema"><h2>Un poema para ti</h2><div class="carta" id="textoPoema"></div></section>
+<nav>
+  <a href="#gustos">Lo que me gusta de ti</a>
+  <a href="#recuerdos">Fotos y recuerdos</a>
+  <a href="#cartas">Ábrelo cuando…</a>
+  <a href="#planes">Cuando nos veamos</a>
+</nav>
+</div>
+
+<section id="gustos" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Cosas que me gustan de ti</h2><div class="carta"><ul id="listaGustos"></ul></div></section>
+<section id="recuerdos" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Fotos y recuerdos</h2><div class="fotos" id="listaFotos"></div></section>
+<section id="cartas" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Ábrelo cuando…</h2><div id="listaCartas"></div></section>
+<section id="planes" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Cuando nos veamos</h2><div class="carta"><ul id="listaPlanes"></ul></div></section>
+<footer>Hecho por Caleb, para ti.</footer>
+
+<script>
+/* ========= EDITA SOLO ESTA PARTE ========= */
+
+const INICIO = [2026, 2, 26]; // año, mes, día
+
+const POEMA = `No tengo hoy la forma de alcanzarte,
+ni más regalo que estas líneas quietas;
+las dejo aquí, por si al final del día
+quieres volver a un sitio donde esperen.
+
+Que la distancia cuente lo que quiera,
+yo cuento desde un veintiséis de febrero,
+y en cada número que va creciendo
+te sigo eligiendo.`;
+
+const GUSTOS = [
+  "Escribe aquí algo concreto que te guste de ella",
+  "Un gesto suyo que solo tú notes",
+  "Algo que admires de cómo es"
+];
+
+// Sube las fotos junto a este archivo y pon su nombre exacto
+const RECUERDOS = [
+  { foto: "foto1.jpg", texto: "Fecha y qué pasó ese día" },
+  { foto: "foto2.jpg", texto: "Otro recuerdo" }
+];
+
+const CARTAS = [
+  { cuando: "me extrañes", mensaje: "Escribe tu mensaje." },
+  { cuando: "tengas un mal día", mensaje: "Escribe tu mensaje." },
+  { cuando: "no puedas dormir", mensaje: "Escribe tu mensaje." }
+];
+
+const PLANES = ["Caminar juntos sin prisa", "Ver una película", "Agrega sus planes"];
+
+/* ========= DE AQUÍ PARA ABAJO NO HACE FALTA TOCAR ========= */
+
+const $ = id => document.getElementById(id);
+function crear(tag, texto, padre){
+  const e = document.createElement(tag);
+  if (texto) e.textContent = texto;
+  padre.appendChild(e);
+  return e;
+}
+
+function contar(){
+  const h = new Date();
+  const [a, m, d] = INICIO;
+  const hoy = Date.UTC(h.getFullYear(), h.getMonth(), h.getDate());
+  let meses = (h.getFullYear() - a) * 12 + (h.getMonth() + 1 - m);
+  if (h.getDate() < d) meses--;
+  const dias = (hoy - Date.UTC(a, m - 1 + meses, d)) / 864e5;
+  const total = (hoy - Date.UTC(a, m - 1, d)) / 864e5;
+  $("meses").textContent = meses;
+  $("dias").textContent = Math.round(dias);
+  $("total").textContent = `${Math.round(total)} días en total`;
+}
+contar();
+setInterval(contar, 60000);
+
+$("textoPoema").textContent = POEMA;
+GUSTOS.forEach(t => crear("li", t, $("listaGustos")));
+PLANES.forEach(t => crear("li", t, $("listaPlanes")));
+RECUERDOS.forEach(r => {
+  const f = crear("figure", "", $("listaFotos"));
+  const img = crear("img", "", f);
+  img.src = r.foto;
+  img.alt = r.texto;
+  crear("figcaption", r.texto, f);
+});
+CARTAS.forEach(c => {
+  const det = crear("details", "", $("listaCartas"));
+  crear("summary", "…" + c.cuando, det);
+  crear("p", c.mensaje, det);
+});
+
+function mostrar(){
+  const id = location.hash.slice(1);
+  const paginas = [...document.querySelectorAll(".pagina")];
+  const actual = paginas.find(p => p.id === id);
+  $("inicio").hidden = !!actual;
+  paginas.forEach(p => p.hidden = p !== actual);
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", mostrar);
+mostrar();
+</script>
+</body>
+</html>
