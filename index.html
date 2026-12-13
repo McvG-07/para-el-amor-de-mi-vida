@@ -71,38 +71,33 @@ const INICIO = [2026, 2, 26]; // año, mes, día
 const POEMA = `Hoy por hoy no puedo estar contigo,
 ni darte regalo que te abraze en mi lugar;
 solo puedo dejarte estas palabras, que llevan
-mi escencia hasta donde tu estas.
+mi esencia hasta donde tú estás.
 
 Que la distancia cuente lo que quiera,
 yo cuento desde un veintiséis de febrero,
 y en cada número que va creciendo
 te sigo eligiendo.`;
 
+// Cada frase va entre comillas y termina con coma.
 const GUSTOS = [
-  "Me encanta que aveces te nervioseas por que"
-  "me acerco a ti"
-  
-  "Eres muy linda conmigo, me tratas muy bien",
-  "y me mimas cuando necesito"  
-  
-  "Aunque no lo creas eres muy resilente, eso"
-  "es algo que admiro de ti"
-  
-  "Siento que soy muy tranquilo, y que tu le"
-  "das emocion a mi vida"
+  "Me encanta que a veces te pongas nerviosa cuando me acerco a ti",
+  "Eres muy linda conmigo, me tratas muy bien y me mimas cuando lo necesito",
+  "Aunque no lo creas, eres muy resiliente, eso es algo que admiro de ti",
+  "Siento que soy muy tranquilo, y que tú le das emoción a mi vida"
 ];
 
-// Sube las fotos junto a este archivo y pon su nombre exacto
+// Sube las fotos junto a este archivo y pon su nombre exacto.
+// Importante: usa .jpg o .png (los navegadores no muestran .HEIC).
 const RECUERDOS = [
-  { foto: "IMG_5468.HEIC", texto: "20/11/2026", texto: "Dayana's Brithday" },
-  { foto: "IMG_5515.HEIC", texto: "30/11/2026", texto: "Presentation dayy!!" }
-  { foto: "IMG_5588.HEIC", texto: "06/12/2026", texto: "Revelation dayyyy!!!(it's a girl)" }
+  { foto: "IMG_5468.jpg", fecha: "20/11/2026", texto: "Dayana's Birthday" },
+  { foto: "IMG_5515.jpg", fecha: "30/11/2026", texto: "Presentation dayy!!" },
+  { foto: "IMG_5588.jpg", fecha: "06/12/2026", texto: "Revelation dayyyy!!! (it's a girl)" }
 ];
 
 const CARTAS = [
-  { cuando: "me extrañes", mensaje: "Recuerda que tu siempre llevaras una parte de mi corazon contigo" },
-  { cuando: "tengas un mal día", mensaje: "Puede que no este ahi, pero mi amor y mi chat siempre estaran para que te desquites" },
-  { cuando: "no puedas dormir", mensaje: "No me duermo temprano asi que siempre puedes buscarme" }
+  { cuando: "me extrañes", mensaje: "Recuerda que tú siempre llevarás una parte de mi corazón contigo" },
+  { cuando: "tengas un mal día", mensaje: "Puede que no esté ahí, pero mi amor y mi chat siempre estarán para que te desquites" },
+  { cuando: "no puedas dormir", mensaje: "No me duermo temprano, así que siempre puedes buscarme" }
 ];
 
 const PLANES = ["Caminar juntos sin prisa", "Ver una película", "Salir a cenar solos"];
@@ -140,7 +135,7 @@ RECUERDOS.forEach(r => {
   const img = crear("img", "", f);
   img.src = r.foto;
   img.alt = r.texto;
-  crear("figcaption", r.texto, f);
+  crear("figcaption", r.fecha + " · " + r.texto, f);
 });
 CARTAS.forEach(c => {
   const det = crear("details", "", $("listaCartas"));
