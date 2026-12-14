@@ -31,6 +31,9 @@
   details{margin-bottom:10px}
   summary{cursor:pointer;color:var(--vino)}
   footer{text-align:center;padding:56px 16px 32px;font-style:italic}
+  figure video,figure iframe{width:100%;border:0;border-radius:6px;display:block}
+  figure iframe{aspect-ratio:16/9}
+  #videos figure{margin-bottom:16px}
 </style>
 </head>
 <body>
@@ -54,6 +57,7 @@
   <a href="#recuerdos">Fotos y recuerdos</a>
   <a href="#cartas">Ábrelo cuando…</a>
   <a href="#planes">Cuando nos veamos</a>
+  <a href="#videos">Videos</a>
 </nav>
 </div>
 
@@ -61,6 +65,14 @@
 <section id="recuerdos" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Fotos y recuerdos</h2><div class="fotos" id="listaFotos"></div></section>
 <section id="cartas" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Ábrelo cuando…</h2><div id="listaCartas"></div></section>
 <section id="planes" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Cuando nos veamos</h2><div class="carta"><ul id="listaPlanes"></ul></div></section> 
+<section id="videos" class="pagina" hidden>
+  <a class="volver" href="#">← Inicio</a>
+  <h2>Videos</h2>
+  <figure>
+    <video controls playsinline preload="metadata" src="video1.mp4"></video>
+    <figcaption>Descripción del video</figcaption>
+  </figure>
+</section>
 <footer>Hecho por Caleb, para ti.</footer>
 <section id="musica">
   <h2>Nuestra canción</h2>
