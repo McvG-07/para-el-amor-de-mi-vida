@@ -65,14 +65,7 @@
 <section id="recuerdos" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Fotos y recuerdos</h2><div class="fotos" id="listaFotos"></div></section>
 <section id="cartas" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Ábrelo cuando…</h2><div id="listaCartas"></div></section>
 <section id="planes" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Cuando nos veamos</h2><div class="carta"><ul id="listaPlanes"></ul></div></section> 
-<section id="videos" class="pagina" hidden>
-  <a class="volver" href="#">← Inicio</a>
-  <h2>Videos</h2>
-  <figure>
-    <video controls playsinline preload="metadata" src="video1.mp4"></video>
-    <figcaption>Descripción del video</figcaption>
-  </figure>
-</section>
+<section id="videos" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Videos</h2><div id="listaVideos"></div></section>
 <footer>Hecho por Caleb, para ti.</footer>
 <section id="musica">
   <h2>Nuestra canción</h2>
@@ -118,6 +111,15 @@ const CARTAS = [
 
 const PLANES = ["Caminar juntos sin prisa", "Ver una película", "Salir a cenar solos"];
 
+const VIDEOS = [
+  { video: "Video-1.mp4", texto: "Nuestro primer fin Domingo juntos" },
+  { video: "Video-2.mp4", texto: "Afirmacion de dominio" }
+  { video: "Video-3.mp4", texto: "Just chillin" }
+  { video: "Video-4.mp4", texto: "Cita del cafe UwU" }
+  { video: "Video-5.mp4", texto: "Cumpleaños de la Dayana" }
+  { video: "video2.mp4", texto: "Peinando a mi princesa <3" }
+];
+
 /* ========= DE AQUÍ PARA ABAJO NO HACE FALTA TOCAR ========= */
 
 const $ = id => document.getElementById(id);
@@ -158,7 +160,15 @@ CARTAS.forEach(c => {
   crear("summary", "…" + c.cuando, det);
   crear("p", c.mensaje, det);
 });
-
+VIDEOS.forEach(v => {
+  const f = crear("figure", "", $("listaVideos"));
+  const vid = crear("video", "", f);
+  vid.src = v.video;
+  vid.controls = true;
+  vid.playsInline = true;
+  vid.preload = "metadata";
+  crear("figcaption", v.texto, f);
+});
 function mostrar(){
   const id = location.hash.slice(1);
   const paginas = [...document.querySelectorAll(".pagina")];
