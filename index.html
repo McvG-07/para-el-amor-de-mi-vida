@@ -64,7 +64,7 @@
 <section id="gustos" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Cosas que me gustan de ti</h2><div class="carta"><ul id="listaGustos"></ul></div></section>
 <section id="recuerdos" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Fotos y recuerdos</h2><div class="fotos" id="listaFotos"></div></section>
 <section id="cartas" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Ábrelo cuando…</h2><div id="listaCartas"></div></section>
-<section id="planes" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Cuando nos veamos</h2><div class="carta"><ul id="listaPlanes"></ul></div></section> 
+<section id="planes" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Cuando nos veamos</h2><div class="carta"><ul id="listaPlanes"></ul></div></section>
 <section id="videos" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Videos</h2><div id="listaVideos"></div></section>
 <footer>Hecho por Caleb, para ti.</footer>
 <section id="musica">
@@ -87,7 +87,7 @@ yo cuento desde un veintiséis de febrero,
 y en cada número que va creciendo
 te sigo eligiendo.`;
 
-// Cada frase va entre comillas y termina con coma.
+// Cada frase va entre comillas y termina con coma (menos la última).
 const GUSTOS = [
   "Me encanta que a veces te pongas nerviosa cuando me acerco a ti",
   "Eres muy linda conmigo, me tratas muy bien y me mimas cuando lo necesito",
@@ -111,6 +111,7 @@ const CARTAS = [
 
 const PLANES = ["Caminar juntos sin prisa", "Ver una película", "Salir a cenar solos"];
 
+// Cada línea lleva coma al final, menos la última.
 const VIDEOS = [
   { video: "Video-1.mp4", texto: "Nuestro primer fin Domingo juntos" },
   { video: "Video-2.mp4", texto: "Afirmacion de dominio" },
@@ -169,6 +170,7 @@ VIDEOS.forEach(v => {
   vid.preload = "metadata";
   crear("figcaption", v.texto, f);
 });
+
 function mostrar(){
   const id = location.hash.slice(1);
   const paginas = [...document.querySelectorAll(".pagina")];
