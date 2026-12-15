@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Para Meliza</title>
 <style>
-  :root{--fondo:#4a1522;--tinta:#f4e8e4;--vino:#eac3bd;--carta:#5d1f2e;--borde:#86404e}
+  :root{--fondo:#4a1522;--tinta:#f4e8e4;--vino:#eac3bd;--carta:#5d1f2e;--borde:#86404e;--contador:#2a0f15}
   *{box-sizing:border-box}
   [hidden]{display:none!important}
   body{margin:0;background:var(--fondo);color:var(--tinta);font:18px/1.6 Georgia,serif}
@@ -20,7 +20,7 @@
   .carta,details{background:var(--carta);border:1px solid var(--borde);border-radius:10px;padding:20px}
   #textoPoema{white-space:pre-line;text-align:center}
   .contador{display:flex;gap:10px;justify-content:center;text-align:center}
-  .contador div{background:#2a0f15;color:var(--tinta);border-radius:10px;padding:12px 0;flex:1}
+  .contador div{background:var(--contador);color:var(--tinta);border-radius:10px;padding:12px 0;flex:1}
   .contador b{display:block;font-size:2rem}
   #total{text-align:center}
   ul{padding-left:20px}
@@ -34,6 +34,20 @@
   figure video,figure iframe{width:100%;border:0;border-radius:6px;display:block}
   figure iframe{aspect-ratio:16/9}
   #videos figure{margin-bottom:16px}
+  .retrato{display:block;width:min(320px,80%);margin:28px auto 0;border-radius:16px;border:1px solid var(--borde);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  body{transition:background .4s,color .4s}
+  /* ===== Temas (se activan con el botón 🎨) ===== */
+  body[data-tema="navidad"]{--fondo:#0f3a28;--tinta:#fff6ea;--vino:#ffe3b0;--carta:#165038;--borde:#c0392b;--contador:#0a271b}
+  body[data-tema="valentin"]{--fondo:#6b1038;--tinta:#fff0f5;--vino:#ffc2d6;--carta:#85194a;--borde:#ff6b9a;--contador:#41091f}
+  body[data-tema="halloween"]{--fondo:#17101f;--tinta:#f3e9ff;--vino:#ff9f40;--carta:#2a1a38;--borde:#ff7a1a;--contador:#0d0813}
+  body[data-tema="cumple"]{--fondo:#3a1a6b;--tinta:#ffffff;--vino:#ffd86b;--carta:#512b93;--borde:#ffcc33;--contador:#25104a}
+  #adorno{font-size:1.6rem;letter-spacing:.3em;margin-top:10px;min-height:1.6em}
+  #lluvia{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+  #lluvia span{position:absolute;top:-10vh;animation:caer linear infinite;opacity:.85;will-change:transform}
+  #lluvia.sube span{top:auto;bottom:-10vh;animation-name:subir}
+  @keyframes caer{to{transform:translateY(120vh) rotate(360deg)}}
+  @keyframes subir{to{transform:translateY(-120vh) rotate(25deg)}}
+  @media (prefers-reduced-motion:reduce){#lluvia{display:none}}
 </style>
 </head>
 <body>
@@ -41,6 +55,7 @@
 <header>
   <h1>Para Meliza</h1>
   <p>Un lugar para cuando no podamos vernos.</p>
+  <div id="adorno"></div>
   <img class="retrato" src="Dibujo.jpeg" alt="Nuestro dibujo">
 </header>
 <section id="tiempo">
@@ -73,10 +88,16 @@
   <iframe style="border:0;border-radius:12px" width="100%" height="152" src="https://open.spotify.com/intl-es/embed/track/7vd2YXwqxAG2BGuEUoMzGl?si=1e2b03d68ee5484c" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
 </section>
 
+<div id="lluvia" aria-hidden="true"></div>
+
 <script>
 /* ========= EDITA SOLO ESTA PARTE ========= */
 
 const INICIO = [2026, 2, 26]; // año, mes, día
+
+// TEMA: escribe uno entre las comillas para activarlo, o déjalo vacío ("") para desactivarlo.
+// Opciones: "navidad", "valentin", "halloween", "cumple"
+const TEMA = "navidad";
 
 const POEMA = `Hoy por hoy no puedo estar contigo,
 ni darte regalo que te abraze en mi lugar;
@@ -128,6 +149,14 @@ const VIDEOS = [
   { video: "Video-6.mp4", texto: "Peinando a mi princesa <3" }
 ];
 
+// Detalles de cada tema. "adorno" es la fila de emojis bajo el título y "lluvia" los que caen por la pantalla.
+const TEMAS = {
+  navidad:   { nombre: "Navidad",      icono: "🎄", adorno: "🎄 ⭐ 🎁 ⭐ 🎄", lluvia: ["❄️", "❄️", "⭐", "🎄"] },
+  valentin:  { nombre: "San Valentín", icono: "💘", adorno: "💗 💘 💞 💘 💗", lluvia: ["💗", "💖", "💕", "🌹"], sube: true },
+  halloween: { nombre: "Halloween",    icono: "🎃", adorno: "🦇 🎃 👻 🎃 🦇", lluvia: ["🦇", "🎃", "👻", "🕸️"] },
+  cumple:    { nombre: "Cumpleaños",   icono: "🎂", adorno: "🎈 🎂 🎉 🎂 🎈", lluvia: ["🎉", "🎈", "✨", "🎊"] }
+};
+
 /* ========= DE AQUÍ PARA ABAJO NO HACE FALTA TOCAR ========= */
 
 const $ = id => document.getElementById(id);
@@ -177,6 +206,24 @@ VIDEOS.forEach(v => {
   vid.preload = "metadata";
   crear("figcaption", v.texto, f);
 });
+
+// ----- Temas -----
+function aplicarTema(clave){
+  const t = TEMAS[clave];
+  if (t) document.body.dataset.tema = clave;
+  $("adorno").textContent = t ? t.adorno : "";
+  const lluvia = $("lluvia");
+  lluvia.classList.toggle("sube", !!(t && t.sube));
+  if (t) for (let i = 0; i < 24; i++){
+    const s = crear("span", t.lluvia[i % t.lluvia.length], lluvia);
+    const dur = 8 + Math.random() * 8;
+    s.style.left = Math.random() * 100 + "%";
+    s.style.fontSize = (18 + Math.random() * 16) + "px";
+    s.style.animationDuration = dur + "s";
+    s.style.animationDelay = "-" + (Math.random() * dur) + "s";
+  }
+}
+aplicarTema(TEMA);
 
 function mostrar(){
   const id = location.hash.slice(1);
